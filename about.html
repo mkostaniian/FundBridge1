@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about Fundbridge - our mission to empower designers and teams to create, share, and iterate on their ideas faster than ever.">
+    <meta name="keywords" content="about fundbridge, prototyping company, design tools company">
+    <meta name="author" content="Fundbridge">
+    <meta property="og:title" content="About — Fundbridge">
+    <meta property="og:description" content="Learn about Fundbridge - our mission to empower designers and teams to create, share, and iterate on their ideas faster than ever.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About — Fundbridge">
+    <meta name="twitter:description" content="Learn about Fundbridge and our mission.">
+    <title>About — Fundbridge</title>
+    <link rel="icon" type="image/png" href="./logoo.png">
+    <link rel="apple-touch-icon" href="./logoo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #2d4a52;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            line-height: 1.6;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        nav a.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .about-section {
+            margin-bottom: 48px;
+        }
+
+        .about-section h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .value-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .value-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            margin-left: 24px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #ffffff;
+            color: #2d4a52;
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 1000;
+            border-radius: 0 0 4px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover,
+        .mobile-menu-toggle:focus {
+            background: rgba(255, 255, 255, 0.1);
+            outline: 2px solid rgba(255, 255, 255, 0.3);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 968px) {
+            .values {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 40px;
+                background: rgba(45, 74, 82, 0.95);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 8px;
+                min-width: 200px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            header {
+                position: relative;
+            }
+
+            .about-section h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="container">
+        <header role="banner">
+            <div class="logo-container">
+                <a href="nFB.html" aria-label="Fundbridge Home"><img src="./logoo.png" alt="Fundbridge Logo" class="logo" loading="lazy"></a>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+            <nav id="mainNav" role="navigation" aria-label="Main navigation">
+                <a href="nFB.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="templates.html">Templates</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="about.html" class="active">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main id="main-content">
+        <div class="page-header">
+            <h1>About Us</h1>
+            <p>Connecting startups with the right investors</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-section">
+                <h2>Our Mission</h2>
+                <p>FundBridge connects innovative startup
+                    founders with investors ready to support
+                    great ideas.</p>
+                <p>We make finding the right funding or project simple,
+                    transparent, and effective — helping both sides grow
+                    together.</p>
+            </div>
+
+            <div class="about-section">
+                <h2>The problem</h2>
+                <p>Raising capital is the #1 challenge for
+                    founders. Investors, on the other hand,
+                    struggle to discover high-potential
+                    startups early enough. The process is
+                    slow, risky, and often depends on luck
+                    or personal connections..</p>
+                <!-- <p>We combine powerful features with an intuitive interface, allowing you to focus on what matters most: bringing your ideas to life and getting feedback from your team and users.</p> -->
+            </div>
+            <div class="about-section">
+                <h2>The solution</h2>
+                <p>Our platform directly connects startups and investors based on industry, stage, and funding needs. We help startups raise money faster and investors find the right opportunities with data-driven insights.</p>
+                <!-- <p>We combine powerful features with an intuitive interface, allowing you to focus on what matters most: bringing your ideas to life and getting feedback from your team and users.</p> -->
+            </div>
+
+            <div class="about-section">
+                <h2>Our Values</h2>
+                <div class="values">
+                    <div class="value-card">
+                        <div class="value-icon">🚀</div>
+                        <h3>Innovation</h3>
+                        <p>FundBridge revolutionizes the way startups and investors connect by providing a centralized, intelligent platform that streamlines every step of the fundraising and investment process.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3>Collaboration</h3>
+                        <p>FundBridge enables seamless collaboration between startups, investors, and mentors. Users can work together on funding opportunities, share pitch decks, provide feedback, schedule meetings, and communicate directly within the platform. This integrated approach ensures efficient teamwork, stronger connections, and faster decision-making across all parties involved.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">✨</div>
+                        <h3>Simplicity</h3>
+                        <p>FundBridge is designed with simplicity in mind, making it easy for startups and investors to navigate, connect, and manage opportunities. With a clean interface, intuitive workflows, and clear tools, users can focus on what matters most—building connections, pitching ideas, and making informed decisions—without unnecessary complexity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </main>
+
+        <footer role="contentinfo">
+            <div>© 2025 Fundbridge. All rights reserved.</div>
+            <div>
+                <a href="https://policies.google.com/privacy?hl=en-US">Privacy</a>
+                <a href="https://policies.google.com/terms?hl=ru">Terms</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+            
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (mobileMenuToggle && mainNav) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    try {
+                        const isActive = mainNav.classList.toggle('active');
+                        mobileMenuToggle.setAttribute('aria-expanded', isActive);
+                    } catch (error) {
+                        console.error('Error toggling menu:', error);
+                    }
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('header')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                const navLinks = mainNav.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mainNav.classList.remove('active');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                        mobileMenuToggle.focus();
+                    }
+                });
+            }
+
+            window.addEventListener('load', () => {
+                document.body.classList.add('loaded');
+            });
+        })();
+    </script>
+</body>
+</html>

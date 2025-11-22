@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create interactive UI mockups, gather feedback, and iterate quickly. Build beautiful prototypes that bring your ideas to life.">
+    <meta name="keywords" content="prototyping, UI design, mockups, wireframes, design tools">
+    <meta name="author" content="Fundbridge">
+    <meta property="og:title" content="Fundbridge — Prototyping Made Simple">
+    <meta property="og:description" content="Create interactive UI mockups, gather feedback, and iterate quickly. Build beautiful prototypes that bring your ideas to life.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fundbridge — Prototyping Made Simple">
+    <meta name="twitter:description" content="Create interactive UI mockups, gather feedback, and iterate quickly.">
+    <title>Fundbridge — Discover high‑potential startups</title>
+    <link rel="icon" type="image/png" href="./logoo.png">
+    <link rel="apple-touch-icon" href="./logoo.png">
+    
+    <a href="nFB.html" aria-label="Fundbridge Home">
+        <!-- <img src="./l.png" alt="Fundbridge Logo" class="logo" loading="lazy"> -->
+    </a>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #2d4a52;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            line-height: 1.6;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 70px;
+            object-fit: contain;
+            
+  
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        nav a:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.5);
+            outline-offset: 2px;
+        }
+
+        nav a.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 80px;
+            min-height: 60vh;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background: #ffffff;
+            color: #2d4a52;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:focus {
+            outline: 3px solid rgba(255, 255, 255, 0.5);
+            outline-offset: 2px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .illustration-container {
+            width: 100%;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* .line-art {
+            width: 100%;
+            height: 100%;
+            max-width: 600px;
+        } */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 32px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card:active {
+            transform: translateY(-2px);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            margin-left: 24px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover,
+        .mobile-menu-toggle:focus {
+            background: rgba(255, 255, 255, 0.1);
+            outline: 2px solid rgba(255, 255, 255, 0.3);
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #ffffff;
+            color: #2d4a52;
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 1000;
+            border-radius: 0 0 4px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 20px;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 40px;
+                background: rgba(45, 74, 82, 0.95);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 8px;
+                min-width: 200px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            header {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="container">
+        <header role="banner">
+            <div class="logo-container">
+                <a href="nFB.html" aria-label="Fundbridge Home"><img src="./logoo.png" alt="Fundbridge Logo" class="logo" loading="lazy"></a>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+            <nav id="mainNav" role="navigation" aria-label="Main navigation">
+                <a href="nFB.html" class="active">Home</a>
+                <a href="features.html">Features</a>
+                <a href="templates.html">Templates</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main id="main-content">
+        <section class="hero" aria-label="Hero section">
+            <div class="hero-content">
+                <h1>Discover high‑potential startups</h1>
+                <p>Access funding opportunities, manage your applications, and connect with resources designed to help you succeed.</p>
+                <a href="contact.html"><button class="cta-button" aria-label="Get started with Fundbridge">Join Us</button></a>
+            </div>
+            <div class="illustration-container">
+                <svg class="line-art" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" aria-label="Bridge illustration connecting water and mountains" role="img">
+                    <!-- Water/Waves -->
+                    <path d="M 0 250 L 0 280 L 150 280 L 150 250 M 50 250 Q 60 240 70 250 T 90 250 M 90 250 Q 100 240 110 250 T 130 250" 
+                          stroke="white" 
+                          stroke-width="2" 
+                          fill="none" 
+                          stroke-linecap="round"/>
+                    
+                    <!-- Bridge Structure -->
+                    <path d="M 150 250 L 150 200 M 150 200 Q 200 180 250 200 M 250 200 L 250 250 M 300 200 Q 350 180 400 200 M 400 200 L 400 250" 
+                          stroke="white" 
+                          stroke-width="2" 
+                          fill="none" 
+                          stroke-linecap="round"/>
+                    
+                    <!-- Bridge Deck -->
+                    <path d="M 150 200 Q 200 180 250 200 Q 300 180 350 200 Q 400 180 450 200" 
+                          stroke="white" 
+                          stroke-width="2" 
+                          fill="none" 
+                          stroke-linecap="round"/>
+                    
+                    <!-- Bridge Supports -->
+                    <line x1="200" y1="200" x2="200" y2="250" stroke="white" stroke-width="2"/>
+                    <line x1="300" y1="200" x2="300" y2="250" stroke="white" stroke-width="2"/>
+                    <line x1="350" y1="200" x2="350" y2="250" stroke="white" stroke-width="2"/>
+                    
+                    <!-- Hills/Mountains -->
+                    <path d="M 450 200 Q 500 150 550 200 Q 600 120 650 200 Q 700 140 750 200 L 750 280 L 800 280 L 800 200" 
+                          stroke="white" 
+                          stroke-width="2" 
+                          fill="none" 
+                          stroke-linecap="round"/>
+                    
+                    <!-- Small peak on right hill -->
+                    <path d="M 600 200 Q 610 180 620 200" 
+                          stroke="white" 
+                          stroke-width="2" 
+                          fill="none" 
+                          stroke-linecap="round"/>
+                </svg>
+            </div>
+        </section>
+
+        <section class="features" aria-label="Key features">
+            <a href="features.html" style="text-decoration: none; color: inherit;" aria-label="Learn more about interactive prototypes">
+                <div class="feature-card">
+                    <h3>Empowering People Through Meaningful Connections</h3>
+                    <p>Giving individuals the tools, support, or opportunities you need to grow, succeed, or achieve your goals. It’s about enabling people to take control of their personal or professional development.</p>
+                </div>
+            </a>
+            <a href="features.html" style="text-decoration: none; color: inherit;" aria-label="Learn more about team collaboration">
+                <div class="feature-card">
+                    <h3>Bringing Ideas and Communities Together</h3>
+                    <p>Represents creativity, innovation, projects, or new ways of thinking. These could be solutions, concepts, or plans that have potential impact.</p>
+                </div>
+            </a>
+            <a href="features.html" style="text-decoration: none; color: inherit;" aria-label="Learn more about fast iteration">
+                <div class="feature-card">
+                    <h3>Linking Talent with Possibilities for a Better Future</h3>
+                    <p>Connecting skilled people with the right opportunities, we can unlock potential, drive growth, and create a brighter, more promising future. It’s about fostering meaningful connections that lead to real impact and progress.</p>
+                </div>
+            </a>
+        </section>
+        </main>
+
+        <footer role="contentinfo">
+            <div>© 2025 Fundbridge. All rights reserved.</div>
+            <div>
+                <a href="https://policies.google.com/privacy?hl=en-US">Privacy</a>
+                <a href="https://policies.google.com/terms?hl=ru">Terms</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+            
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (mobileMenuToggle && mainNav) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    try {
+                        const isActive = mainNav.classList.toggle('active');
+                        mobileMenuToggle.setAttribute('aria-expanded', isActive);
+                    } catch (error) {
+                        console.error('Error toggling menu:', error);
+                    }
+                });
+
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('header')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // Close menu when clicking a link
+                const navLinks = mainNav.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mainNav.classList.remove('active');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+
+                // Close menu on Escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                        mobileMenuToggle.focus();
+                    }
+                });
+            }
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Update URL without jumping
+                        if (history.pushState) {
+                            history.pushState(null, null, targetId);
+                        }
+                    }
+                });
+            });
+
+            // Add scroll animation to feature cards with error handling
+            if ('IntersectionObserver' in window) {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe feature cards
+                document.querySelectorAll('.feature-card').forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(card);
+                });
+            } else {
+                // Fallback for browsers without IntersectionObserver
+                document.querySelectorAll('.feature-card').forEach(card => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                });
+            }
+
+            // Add loading state management
+            window.addEventListener('load', () => {
+                document.body.classList.add('loaded');
+            });
+        })();
+    </script>
+</body>
+</html>
+
